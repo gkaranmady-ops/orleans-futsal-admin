@@ -1,0 +1,706 @@
+
+/* =========================================
+   ORLÉANS FUTSAL - ADMINISTRATION
+   Page : Gestion des partenaires
+   Fichier : partenaires.css
+
+   Ici je m'occupe de toute la mise en forme
+   de la page pour garder le même style que
+   les autres pages de l'administration.
+========================================= */
+
+
+/* =========================================
+   1. Réglages de base
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f5f8;
+    color: #172b45;
+}
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   2. Menu sur le côté gauche
+========================================= */
+
+.sidebar {
+    width: 255px;
+    min-height: 100vh;
+
+    background-color: #082f63;
+    color: white;
+
+    padding: 28px 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+}
+
+
+/* Partie avec le logo et le nom du club */
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+.logo-container img {
+    width: 88px;
+    height: 88px;
+
+    object-fit: contain;
+
+    margin-bottom: 12px;
+}
+
+.logo-container h2 {
+    font-size: 16px;
+    letter-spacing: 1.2px;
+}
+
+.logo-container span {
+    font-size: 10px;
+    color: #c5d3e4;
+
+    letter-spacing: 1.5px;
+
+    margin-top: 8px;
+}
+
+
+/* Organisation des liens du menu */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 14px 15px;
+
+    color: #e0e8f2;
+    text-decoration: none;
+
+    font-size: 14px;
+
+    border-radius: 6px;
+
+    transition: 0.2s ease;
+}
+
+.menu-link svg {
+    width: 19px;
+    height: 19px;
+
+    stroke-width: 1.8;
+
+    flex-shrink: 0;
+}
+
+.menu-link:hover {
+    background-color: #174f87;
+    color: white;
+}
+
+.menu-link.active {
+    background-color: #174f87;
+    color: white;
+
+    border-left: 3px solid #d1a64a;
+}
+
+
+/* =========================================
+   3. Partie principale
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+
+    padding: 38px 42px;
+}
+
+
+/* Titre et description en haut de page */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 32px;
+}
+
+.welcome-label {
+    display: inline-block;
+
+    color: #b58b32;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+.top-header h1 {
+    color: #082f63;
+
+    font-size: 29px;
+
+    margin-bottom: 9px;
+}
+
+.top-header p {
+    color: #78869a;
+    font-size: 14px;
+}
+
+
+/* Petit indicateur administration à droite */
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 14px;
+
+    background-color: white;
+    border: 1px solid #e4e9f0;
+
+    border-radius: 6px;
+
+    color: #52647a;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    background-color: #d1a64a;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   4. Présentation des sections
+========================================= */
+
+.dashboard-section {
+    background-color: white;
+
+    padding: 26px;
+
+    border: 1px solid #e8edf3;
+    border-top: 3px solid #d1a64a;
+
+    border-radius: 8px;
+
+    margin-bottom: 24px;
+
+    box-shadow: 0 3px 10px rgba(8, 47, 99, 0.04);
+}
+
+
+/* Organisation du titre et de l'icône */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 22px;
+}
+
+.section-label {
+    display: inline-block;
+
+    color: #b58b32;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 1.8px;
+
+    margin-bottom: 9px;
+}
+
+.section-header h2 {
+    color: #082f63;
+
+    font-size: 19px;
+
+    margin-bottom: 7px;
+}
+
+.section-header p {
+    color: #8995a5;
+
+    font-size: 13px;
+}
+
+.section-header > i {
+    width: 23px;
+    height: 23px;
+
+    color: #b58b32;
+}
+
+
+/* =========================================
+   5. Formulaire des partenaires
+========================================= */
+
+/* Je place les champs les uns sous les autres */
+
+#form-partenaire {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+
+/* Organisation du texte et du champ */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.form-group label {
+    color: #34445c;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* Même présentation que les champs de la page Matchs */
+
+.form-group input {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #dce2eb;
+    border-radius: 6px;
+
+    background-color: white;
+
+    color: #172b45;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+
+/* Effet bleu quand on clique dans un champ */
+
+.form-group input:focus {
+    border-color: #174f87;
+
+    box-shadow: 0 0 0 3px rgba(23, 79, 135, 0.08);
+}
+
+.form-group input::placeholder {
+    color: #a0aaba;
+}
+
+
+/* Champ pour sélectionner le logo */
+
+.form-group input[type="file"] {
+    padding: 10px;
+
+    background-color: #f7f9fc;
+
+    border: 1px solid #dce2eb;
+
+    cursor: pointer;
+}
+
+
+/* Aperçu du logo avant l'enregistrement */
+
+.partner-logo-preview {
+    width: 90px;
+    height: 90px;
+
+    margin-top: 5px;
+    padding: 5px;
+
+    object-fit: contain;
+
+    background-color: #f7f9fc;
+
+    border: 1px solid #e8edf3;
+    border-radius: 6px;
+}
+
+
+/* =========================================
+   6. Bouton pour ajouter un partenaire
+========================================= */
+
+.form-actions {
+    margin-top: 5px;
+}
+
+.publish-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 13px 20px;
+
+    background-color: #082f63;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.publish-button:hover {
+    background-color: #174f87;
+}
+
+.publish-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* =========================================
+   7. Liste des partenaires enregistrés
+========================================= */
+
+/* Les partenaires sont affichés sur plusieurs colonnes */
+
+#liste-partenaires {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* Apparence de chaque partenaire */
+
+.partenaire-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 22px;
+
+    background-color: #f7f9fc;
+
+    border: 1px solid #e8edf3;
+    border-bottom: 3px solid #d1a64a;
+
+    border-radius: 6px;
+
+    text-align: center;
+
+    transition: 0.2s ease;
+}
+
+.partenaire-card:hover {
+    border-color: #d1a64a;
+}
+
+
+/* Logo du partenaire */
+
+.partenaire-logo {
+    width: 100px;
+    height: 85px;
+
+    margin-bottom: 15px;
+
+    padding: 5px;
+
+    object-fit: contain;
+
+    background-color: white;
+
+    border: 1px solid #e8edf3;
+    border-radius: 6px;
+}
+
+
+/* Nom du partenaire */
+
+.partenaire-card h3 {
+    color: #082f63;
+
+    font-size: 15px;
+
+    margin-bottom: 12px;
+}
+
+
+/* Lien vers le site internet */
+
+.partenaire-card a {
+    color: #174f87;
+
+    font-size: 12px;
+
+    text-decoration: none;
+
+    margin-bottom: 15px;
+}
+
+.partenaire-card a:hover {
+    text-decoration: underline;
+}
+
+
+/* Organisation des boutons */
+
+.partenaire-actions {
+    display: flex;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+
+/* Boutons modifier et supprimer */
+
+.edit-button,
+.delete-button {
+    padding: 9px 13px;
+
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* Bouton modifier */
+
+.edit-button {
+    background-color: #edf2f8;
+    color: #174f87;
+
+    border: 1px solid #dce2eb;
+}
+
+.edit-button:hover {
+    background-color: #174f87;
+    color: white;
+}
+
+
+/* Bouton supprimer */
+
+.delete-button {
+    background-color: white;
+    color: #a63d3d;
+
+    border: 1px solid #e7caca;
+}
+
+.delete-button:hover {
+    background-color: #a63d3d;
+    color: white;
+}
+
+
+/* Message affiché quand il n'y a aucun partenaire */
+
+.empty-message {
+    grid-column: 1 / -1;
+
+    padding: 20px;
+
+    background-color: #f7f9fc;
+
+    border-left: 3px solid #d1a64a;
+
+    border-radius: 5px;
+
+    color: #8995a5;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   8. Bas de page
+========================================= */
+
+.dashboard-footer {
+    margin-top: 32px;
+
+    padding: 27px 15px;
+
+    text-align: center;
+
+    background-color: #082f63;
+
+    border-radius: 7px;
+
+    color: white;
+}
+
+.dashboard-footer p {
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+}
+
+.dashboard-footer p span {
+    color: #d1a64a;
+
+    padding: 0 5px;
+}
+
+.dashboard-footer small {
+    display: block;
+
+    margin-top: 10px;
+
+    color: #c5d3e4;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   9. Adaptation pour les tablettes
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        padding: 28px;
+    }
+
+    #liste-partenaires {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   10. Adaptation pour les téléphones
+========================================= */
+
+@media (max-width: 650px) {
+
+    .admin-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .logo-container {
+        margin-bottom: 22px;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu-link {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .top-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-header {
+        align-items: flex-start;
+    }
+
+    /* Les partenaires passent sur une seule colonne */
+
+    #liste-partenaires {
+        grid-template-columns: 1fr;
+    }
+
+    .partenaire-card {
+        width: 100%;
+    }
+
+}

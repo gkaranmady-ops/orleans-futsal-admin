@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Partenaires | Orléans Futsal</title>
+
+    <!-- Je relie cette page à son fichier CSS -->
+    <link rel="stylesheet" href="partenaires.css">
+
+    <!-- J'utilise Lucide pour les icônes -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- =========================================
+         1. ORGANISATION GÉNÉRALE DE LA PAGE
+    ========================================= -->
+
+    <div class="admin-container">
+
+
+        <!-- =========================================
+             2. MENU SUR LE CÔTÉ GAUCHE
+        ========================================= -->
+
+        <aside class="sidebar">
+
+            <!-- Logo et nom du club -->
+            <div class="logo-container">
+
+                <img src="logo-orleans-futsal.png" alt="Logo Orléans Futsal">
+
+                <h2>ORLÉANS FUTSAL</h2>
+
+                <span>ESPACE ADMINISTRATION</span>
+
+            </div>
+
+
+            <!-- Liens pour naviguer dans l'administration -->
+            <nav class="menu">
+
+                <a href="dashboard.html" class="menu-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    Tableau de bord
+                </a>
+
+                <a href="actualites.html" class="menu-link">
+                    <i data-lucide="newspaper"></i>
+                    Actualités
+                </a>
+
+                <a href="matchs.html" class="menu-link">
+                    <i data-lucide="calendar-days"></i>
+                    Matchs
+                </a>
+
+                <!-- La page Partenaires est actuellement ouverte -->
+                <a href="partenaires.html" class="menu-link active">
+                    <i data-lucide="handshake"></i>
+                    Partenaires
+                </a>
+
+                <a href="statistiques.html" class="menu-link">
+                    <i data-lucide="chart-no-axes-column-increasing"></i>
+                    Statistiques
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =========================================
+             3. PARTIE PRINCIPALE
+        ========================================= -->
+
+        <main class="main-content">
+
+
+            <!-- Titre et description de la page -->
+            <header class="top-header">
+
+                <div>
+
+                    <span class="welcome-label">
+                        PARTENARIATS DU CLUB
+                    </span>
+
+                    <h1>Gestion des partenaires</h1>
+
+                    <p>
+                        Retrouvez et gérez les partenaires du club.
+                    </p>
+
+                </div>
+
+
+                <!-- Indicateur de l'espace administration -->
+                <div class="header-status">
+
+                    <span class="status-dot"></span>
+
+                    Administration
+
+                </div>
+
+            </header>
+
+
+            <!-- =========================================
+                 4. FORMULAIRE POUR AJOUTER UN PARTENAIRE
+            ========================================= -->
+
+            <section class="dashboard-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            PARTENARIATS
+                        </span>
+
+                        <h2>Ajouter un partenaire</h2>
+
+                        <p>
+                            Renseigner les informations du partenaire.
+                        </p>
+
+                    </div>
+
+                    <i data-lucide="handshake"></i>
+
+                </div>
+
+
+                <!-- Formulaire pour enregistrer un partenaire -->
+                <form id="form-partenaire">
+
+
+                    <!-- Nom et site internet -->
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="nom-partenaire">
+                                Nom du partenaire
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nom-partenaire"
+                                placeholder="Ex : Nom de l'entreprise"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="site-partenaire">
+                                Site internet
+                            </label>
+
+                            <input
+                                type="text"
+                                id="site-partenaire"
+                                placeholder="https://www.exemple.fr"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Sélection du logo -->
+                    <div class="form-group">
+
+                        <label for="logo-partenaire">
+                            Logo du partenaire
+                        </label>
+
+                        <input
+                            type="file"
+                            id="logo-partenaire"
+                            accept="image/*"
+                        >
+
+                        <!-- Le logo choisi sera visible avant l'ajout -->
+                        <img
+                            src=""
+                            id="apercu-logo-partenaire"
+                            class="partner-logo-preview"
+                            alt="Aperçu du logo"
+                            hidden
+                        >
+
+                    </div>
+
+
+                    <!-- Bouton pour enregistrer le partenaire -->
+                    <div class="form-actions">
+
+                        <button type="submit" class="publish-button">
+
+                            <i data-lucide="plus"></i>
+
+                            Ajouter le partenaire
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- =========================================
+                 5. LISTE DES PARTENAIRES
+            ========================================= -->
+
+            <section class="dashboard-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            ESPACE PARTENAIRES
+                        </span>
+
+                        <h2>Liste des partenaires</h2>
+
+                        <p>
+                            Retrouvez les partenaires enregistrés.
+                        </p>
+
+                    </div>
+
+                    <i data-lucide="list"></i>
+
+                </div>
+
+
+                <!-- JavaScript affichera les partenaires ici -->
+                <div id="liste-partenaires">
+
+                    <p class="empty-message">
+                        Aucun partenaire enregistré pour le moment.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 6. PIED DE PAGE
+            ========================================= -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    UN ENGAGEMENT
+                    <span>•</span>
+                    UNE FAMILLE
+                    <span>•</span>
+                    UNE PASSION
+                </p>
+
+                <small>ORLÉANS FUTSAL</small>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- Je relie le JavaScript commun à toutes les pages -->
+    <script src="js/admin.js" defer></script>
+
+    <!-- Cette commande affiche les icônes -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

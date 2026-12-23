@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Actualités | Orléans Futsal</title>
+
+    <!-- CSS indépendant de la page Actualités -->
+    <link rel="stylesheet" href="actualites.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <!-- =====================================
+             MENU LATÉRAL
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <!-- Identité du club -->
+            <div class="logo-container">
+
+                <img src="logo-orleans-futsal.png"
+                     alt="Logo Orléans Futsal">
+
+                <h2>ORLÉANS FUTSAL</h2>
+
+                <span>ESPACE ADMINISTRATION</span>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <nav class="menu">
+
+                <a href="dashboard.html" class="menu-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Tableau de bord</span>
+                </a>
+
+                <a href="actualites.html" class="menu-link active">
+                    <i data-lucide="newspaper"></i>
+                    <span>Actualités</span>
+                </a>
+
+                <a href="matchs.html" class="menu-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Matchs</span>
+                </a>
+
+                <a href="partenaires.html" class="menu-link">
+                    <i data-lucide="handshake"></i>
+                    <span>Partenaires</span>
+                </a>
+
+                <a href="statistiques.html" class="menu-link">
+                    <i data-lucide="chart-no-axes-column-increasing"></i>
+                    <span>Statistiques</span>
+                </a>
+
+            </nav>
+
+
+            <!-- Accès au site public -->
+            <a href="https://orleansfutsal.fr/site/"
+               target="_blank"
+               class="site-link">
+
+                <i data-lucide="external-link"></i>
+                <span>Voir le site public</span>
+
+            </a>
+
+        </aside>
+
+
+        <!-- =====================================
+             CONTENU PRINCIPAL
+        ====================================== -->
+
+        <main class="main-content">
+
+
+            <!-- EN-TÊTE -->
+
+            <header class="top-header">
+
+                <div>
+
+                    <span class="welcome-label">
+                        COMMUNICATION DU CLUB
+                    </span>
+
+                    <h1>Gestion des actualités</h1>
+
+                    <p>
+                        Publiez et gérez les informations
+                        d'Orléans Futsal.
+                    </p>
+
+                </div>
+
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    Administration
+                </div>
+
+            </header>
+
+
+            <!-- =================================
+                 FORMULAIRE DE PUBLICATION
+            ================================== -->
+
+            <section class="form-section">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon">
+                        <i data-lucide="file-plus-2"></i>
+                    </div>
+
+                    <div>
+                        <h2>Nouvelle actualité</h2>
+
+                        <p>
+                            Renseignez les informations de votre publication.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Formulaire utilisé par admin.js -->
+                <form class="admin-form" id="form-actualite">
+
+
+                    <!-- Première ligne : titre et catégorie -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="titre">
+                                Titre de l'actualité
+                            </label>
+
+                            <input
+                                type="text"
+                                id="titre"
+                                name="titre"
+                                placeholder="Exemple : Une nouvelle victoire pour le club"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="categorie">
+                                Catégorie
+                            </label>
+
+                            <select
+                                id="categorie"
+                                name="categorie"
+                                required
+                            >
+
+                                <option value="">
+                                    Choisir une catégorie
+                                </option>
+
+                                <option value="club">
+                                    Vie du club
+                                </option>
+
+                                <option value="sportif">
+                                    Sportif
+                                </option>
+
+                                <option value="inclusif">
+                                    Inclusif
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Sélection de l'image -->
+
+                    <div class="form-group">
+
+                        <label for="image">
+                            Image de publication
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            accept="image/*"
+                        >
+
+                        <small class="field-help">
+                            Formats image acceptés : JPG, PNG ou WEBP.
+                        </small>
+
+                    </div>
+
+
+                    <!-- Texte de l'actualité -->
+
+                    <div class="form-group">
+
+                        <label for="texte">
+                            Contenu de l'actualité
+                        </label>
+
+                        <textarea
+                            id="texte"
+                            name="texte"
+                            rows="7"
+                            placeholder="Rédigez le contenu de votre actualité..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Bouton de publication -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="publish-button"
+                        >
+                            <i data-lucide="send"></i>
+                            <span>Publier l'actualité</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- =================================
+                 LISTE DES ACTUALITÉS
+            ================================== -->
+
+            <section class="articles-section">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon">
+                        <i data-lucide="files"></i>
+                    </div>
+
+                    <div>
+                        <h2>Actualités publiées</h2>
+
+                        <p>
+                            Retrouvez et gérez les publications du club.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Les articles sont affichés par admin.js -->
+
+                <div id="liste-actualites">
+
+                    <p class="empty-message">
+                        Aucune actualité enregistrée pour le moment.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 PIED DE PAGE
+            ================================== -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    UN ENGAGEMENT
+                    <span>•</span>
+                    UNE FAMILLE
+                    <span>•</span>
+                    UNE PASSION
+                </p>
+
+                <small>ORLÉANS FUTSAL</small>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Bibliothèque des icônes -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- JavaScript de gestion des actualités -->
+    <script src="js/admin.js" defer></script>
+
+    <!-- Initialisation des icônes -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

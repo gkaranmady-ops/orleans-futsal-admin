@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration | Orléans Futsal</title>
+
+    <!-- Feuille de style propre au tableau de bord -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <!-- =====================================
+             MENU LATÉRAL
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <!-- Identité du club -->
+            <div class="logo-container">
+
+                <img src="logo-orleans-futsal.png"
+                     alt="Logo Orléans Futsal">
+
+                <h2>ORLÉANS FUTSAL</h2>
+
+                <span>ESPACE ADMINISTRATION</span>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <nav class="menu">
+
+                <a href="dashboard.html" class="menu-link active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Tableau de bord</span>
+                </a>
+
+                <a href="actualites.html" class="menu-link">
+                    <i data-lucide="newspaper"></i>
+                    <span>Actualités</span>
+                </a>
+
+                <a href="matchs.html" class="menu-link">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Matchs</span>
+                </a>
+
+                <a href="partenaires.html" class="menu-link">
+                    <i data-lucide="handshake"></i>
+                    <span>Partenaires</span>
+                </a>
+
+                <a href="statistiques.html" class="menu-link">
+                    <i data-lucide="chart-no-axes-column-increasing"></i>
+                    <span>Statistiques</span>
+                </a>
+
+            </nav>
+
+
+            <!-- Accès au site public -->
+            <a href="https://orleansfutsal.fr/site/"
+               target="_blank"
+               class="site-link">
+
+                <i data-lucide="external-link"></i>
+                <span>Voir le site public</span>
+
+            </a>
+
+        </aside>
+
+
+        <!-- =====================================
+             CONTENU PRINCIPAL
+        ====================================== -->
+
+        <main class="main-content">
+
+
+            <!-- EN-TÊTE -->
+
+            <header class="top-header">
+
+                <div>
+                    <span class="welcome-label">
+                        ORLÉANS FUTSAL
+                    </span>
+
+                    <h1>Tableau de bord</h1>
+
+                    <p>
+                        Retrouvez ici un aperçu de l'activité du club.
+                    </p>
+                </div>
+
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    Administration
+                </div>
+
+            </header>
+
+
+            <!-- =================================
+                 INDICATEURS
+            ================================== -->
+
+            <section class="stats-grid">
+
+                <!-- Actualités -->
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        <i data-lucide="newspaper"></i>
+                    </div>
+
+                    <div class="stat-information">
+
+                        <p>Actualités publiées</p>
+
+                        <h2 id="nombre-actualites">0</h2>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Matchs -->
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+
+                    <div class="stat-information">
+
+                        <p>Matchs à venir</p>
+
+                        <h2 id="nombre-matchs">0</h2>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Partenaires -->
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+                        <i data-lucide="handshake"></i>
+                    </div>
+
+                    <div class="stat-information">
+
+                        <p>Partenaires</p>
+
+                        <h2 id="nombre-partenaires">0</h2>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =================================
+                 DERNIÈRES ACTUALITÉS
+            ================================== -->
+
+            <section class="dashboard-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="section-label">
+                            LA VIE DU CLUB
+                        </span>
+
+                        <h2>Dernières actualités</h2>
+
+                        <p>
+                            Ce qui se passe à Orléans Futsal.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Les actualités seront affichées ici par JavaScript -->
+
+                <div id="dernieres-actualites"
+                     class="activity-list">
+
+                    <p class="empty-message">
+                        Aucune actualité publiée pour le moment.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 PROCHAINS MATCHS
+            ================================== -->
+
+            <section class="dashboard-section matches-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="section-label">
+                            SUR LE TERRAIN
+                        </span>
+
+                        <h2>Prochains matchs</h2>
+
+                        <p>
+                            Les prochaines rencontres du club.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Les matchs seront affichés ici par JavaScript -->
+
+                <div id="prochains-matchs"
+                     class="activity-list">
+
+                    <p class="empty-message">
+                        Aucun match enregistré pour le moment.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 SIGNATURE DU CLUB
+            ================================== -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    UN ENGAGEMENT
+                    <span>•</span>
+                    UNE FAMILLE
+                    <span>•</span>
+                    UNE PASSION
+                </p>
+
+                <small>ORLÉANS FUTSAL</small>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Bibliothèque des icônes -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- JavaScript de l'administration -->
+    <script src="admin.js" defer></script>
+
+    <!-- Initialisation des icônes -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

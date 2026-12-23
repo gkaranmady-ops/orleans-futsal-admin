@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matchs | Orléans Futsal</title>
+
+    <!-- J'utilise un fichier CSS à part pour personnaliser cette page -->
+    <link rel="stylesheet" href="matchs.css">
+
+    <!-- Cette bibliothèque me permet d'utiliser des icônes dans le menu -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- Menu qui permet de passer d'une page d'administration à une autre -->
+
+    <aside class="sidebar">
+
+        <!-- Logo et nom du club -->
+
+        <div class="logo-container">
+
+            <img
+                src="logo-orleans-futsal.png"
+                alt="Logo Orléans Futsal"
+            >
+
+            <h2>ORLÉANS FUTSAL</h2>
+
+            <span>ESPACE ADMINISTRATION</span>
+
+        </div>
+
+        <!-- Liens vers les différentes pages -->
+
+        <nav class="menu">
+
+            <a href="dashboard.html" class="menu-link">
+                <i data-lucide="layout-dashboard"></i>
+                Tableau de bord
+            </a>
+
+            <a href="actualites.html" class="menu-link">
+                <i data-lucide="newspaper"></i>
+                Actualités
+            </a>
+
+            <a href="matchs.html" class="menu-link active">
+                <i data-lucide="calendar-days"></i>
+                Matchs
+            </a>
+
+            <a href="partenaires.html" class="menu-link">
+                <i data-lucide="handshake"></i>
+                Partenaires
+            </a>
+
+            <a href="statistiques.html" class="menu-link">
+                <i data-lucide="chart-no-axes-column-increasing"></i>
+                Statistiques
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Partie principale de la page -->
+
+    <main class="main-content">
+
+        <!-- En haut de page, je présente rapidement la section -->
+
+        <header class="top-header">
+
+            <div>
+
+                <span class="welcome-label">
+                    ORLÉANS FUTSAL
+                </span>
+
+                <h1>Gestion des matchs</h1>
+
+                <p>
+                    Retrouvez et gérez les rencontres du club.
+                </p>
+
+            </div>
+
+            <div class="header-status">
+
+                <span class="status-dot"></span>
+                Administration
+
+            </div>
+
+        </header>
+
+
+        <!-- Ces trois blocs affichent les chiffres des matchs -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+                    <i data-lucide="calendar-clock"></i>
+                </div>
+
+                <div class="stat-information">
+
+                    <p>Matchs à venir</p>
+                    <h2 id="nombre-a-venir">0</h2>
+
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+                    <i data-lucide="trophy"></i>
+                </div>
+
+                <div class="stat-information">
+
+                    <p>Matchs terminés</p>
+                    <h2 id="nombre-termines">0</h2>
+
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+
+                <div class="stat-information">
+
+                    <p>Total des matchs</p>
+                    <h2 id="nombre-total">0</h2>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Formulaire pour enregistrer une nouvelle rencontre -->
+
+        <section class="dashboard-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        GESTION SPORTIVE
+                    </span>
+
+                    <h2>Ajouter une rencontre</h2>
+
+                    <p>
+                        Programmez un nouveau match du club.
+                    </p>
+
+                </div>
+
+                <i data-lucide="plus-circle"></i>
+
+            </div>
+
+
+            <!-- Je récupère les informations saisies dans ce formulaire -->
+
+            <form id="form-match">
+
+                <!-- Le club peut jouer chez lui ou à l'extérieur -->
+
+                <div class="match-location-choice">
+
+                    <label for="position-match">
+                        Où se joue la rencontre ?
+                    </label>
+
+                    <select id="position-match" required>
+
+                        <option value="domicile">
+                            Orléans Futsal joue à domicile
+                        </option>
+
+                        <option value="exterieur">
+                            Orléans Futsal joue à l'extérieur
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Affichage des deux équipes qui vont s'affronter -->
+
+                <div class="match-teams">
+
+                    <!-- Équipe d'Orléans Futsal -->
+
+                    <div class="team-box">
+
+                        <span
+                            class="team-label"
+                            id="label-equipe-club"
+                        >
+                            ÉQUIPE À DOMICILE
+                        </span>
+
+                        <div class="team-name">
+
+                            <img
+                                src="logo-orleans-futsal.png"
+                                alt="Logo Orléans Futsal"
+                            >
+
+                            <strong>Orléans Futsal</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Séparation entre les deux équipes -->
+
+                    <div class="versus">
+                        VS
+                    </div>
+
+
+                    <!-- Je renseigne ici le nom et le logo de l'équipe adverse -->
+
+                    <div class="team-box">
+
+                        <label
+                            for="equipe-exterieure"
+                            id="label-equipe-adverse"
+                        >
+                            ÉQUIPE À L'EXTÉRIEUR
+                        </label>
+
+                        <input
+                            type="text"
+                            id="equipe-exterieure"
+                            placeholder="Nom de l'équipe adverse"
+                            required
+                        >
+
+                        <!-- Je peux sélectionner le logo de l'équipe adverse -->
+
+                        <label for="logo-adverse" class="logo-label">
+                            Logo de l'équipe adverse
+                        </label>
+
+                        <input
+                            type="file"
+                            id="logo-adverse"
+                            accept="image/*"
+                        >
+
+                        <!-- Le logo sélectionné sera affiché ici -->
+
+                        <img
+                            id="apercu-logo-adverse"
+                            class="team-logo-preview"
+                            src=""
+                            alt="Aperçu du logo adverse"
+                            hidden
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Informations pratiques pour organiser le match -->
+
+                <div class="form-section">
+
+                    <h3>
+
+                        <i data-lucide="calendar"></i>
+
+                        Informations de la rencontre
+
+                    </h3>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="date-match">
+                                Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="date-match"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="heure-match">
+                                Heure
+                            </label>
+
+                            <input
+                                type="time"
+                                id="heure-match"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label for="lieu-match">
+                                Lieu du match
+                            </label>
+
+                            <input
+                                type="text"
+                                id="lieu-match"
+                                placeholder="Ex : Gymnase de La Source"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Cette partie est facultative car un match peut être ajouté avant d'être joué -->
+
+                <details class="score-section">
+
+                    <summary>
+
+                        <i data-lucide="trophy"></i>
+
+                        Ajouter le résultat (facultatif)
+
+                    </summary>
+
+
+                    <div class="score-grid">
+
+                        <div class="form-group">
+
+                            <label
+                                for="score-domicile"
+                                id="label-score-domicile"
+                            >
+                                Orléans Futsal (domicile)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="score-domicile"
+                                min="0"
+                                step="1"
+                                placeholder="Score"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label
+                                for="score-exterieur"
+                                id="label-score-exterieur"
+                            >
+                                Équipe adverse (extérieur)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="score-exterieur"
+                                min="0"
+                                step="1"
+                                placeholder="Score"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+
+                <!-- Ce bouton envoie les informations au JavaScript -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="publish-button"
+                    >
+
+                        <i data-lucide="plus"></i>
+
+                        Ajouter la rencontre
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Ici seront affichés les matchs que j'ai ajoutés -->
+
+        <section class="dashboard-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        CALENDRIER SPORTIF
+                    </span>
+
+                    <h2>Liste des matchs</h2>
+
+                    <p>
+                        Retrouvez les rencontres enregistrées.
+                    </p>
+
+                </div>
+
+                <i data-lucide="list"></i>
+
+            </div>
+
+
+            <!-- Le JavaScript remplira cette partie automatiquement -->
+
+            <div id="liste-matchs">
+
+                <p class="empty-message">
+                    Aucun match enregistré pour le moment.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Petite signature du club en bas de page -->
+
+        <footer class="dashboard-footer">
+
+            <p>
+
+                UN ENGAGEMENT
+
+                <span>•</span>
+
+                UNE FAMILLE
+
+                <span>•</span>
+
+                UNE PASSION
+
+            </p>
+
+            <small>ORLÉANS FUTSAL</small>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Je relie le fichier JavaScript commun aux pages d'administration -->
+
+<script src="js/admin.js" defer></script>
+
+
+<!-- Permet d'afficher les icônes utilisées dans la page -->
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
